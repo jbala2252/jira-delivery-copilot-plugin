@@ -1,0 +1,18 @@
+{
+  "name": "jira-delivery-copilot-plugin",
+  "version": "1.0.0",
+  "description": "Gated Copilot plugin framework guiding developers from Jira requirement intake through analysis, repository inspection, design approval, implementation, verification, and PR delivery.",
+  "agents": [
+    "agents/jira-delivery.agent.md"
+  ],
+  "skills": [
+    "skills/01-gather-requirements",
+    "skills/02-analyze-requirements",
+    "skills/03-inspect-repository",
+    "skills/04-produce-design",
+    "skills/05-review-gate",
+    "skills/06-implement-and-verify",
+    "skills/07-prepare-pr-and-report"
+  ],
+  "mcp": ".mcp.json"
+}
