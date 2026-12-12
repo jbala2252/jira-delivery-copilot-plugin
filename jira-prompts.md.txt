@@ -1,0 +1,103 @@
+Build a Copilot plugin framework that guides a developer from a Jira requirement through analysis, design, implementation, and review.
+
+## Goals
+
+The framework should:
+
+1. Retrieve and understand requirements from Jira.
+2. Analyze the requirements and document:
+   - A concise summary and intended outcomes
+   - Acceptance criteria and assumptions
+   - Ambiguities, missing details, dependencies, and risks
+   - Questions that need answers before implementation
+3. Inspect the relevant GitHub repository or local codebase to understand:
+   - Existing architecture, conventions, and related code
+   - Where the feature belongs
+   - Required onboarding, configuration, permissions, or infrastructure
+   - Files and components likely to change
+   - Tests, documentation, and rollout work needed
+4. Produce design and architecture documentation in Markdown before changing implementation code.
+5. Pause for developer review and approval of the analysis and design.
+6. After approval, implement the agreed changes, run appropriate checks, document results, and raise a pull request when the repository workflow supports it.
+7. Incorporate developer feedback, finalize the changes, and report the outcome with links to the Jira issue, design documents, commits, checks, and PR as applicable.
+
+## Workflow
+
+### 1. Gather requirements
+- Ask for or accept a Jira issue key or link.
+- Read the issue description, acceptance criteria, comments, and relevant linked issues when available.
+- Preserve source links and distinguish stated requirements from assumptions or interpretations.
+- If Jira is unavailable, request pasted requirements and clearly record that limitation.
+
+### 2. Analyze and document
+Create a Markdown requirements analysis containing:
+- Jira issue and source links
+- Problem statement and expected outcome
+- Functional and non-functional requirements
+- Acceptance criteria
+- Assumptions and constraints
+- Open questions and requirement gaps
+- Dependencies, risks, and edge cases
+- A traceability table mapping each requirement to proposed design areas and verification
+
+Do not silently resolve ambiguous requirements. Record them as open questions or explicit assumptions.
+
+### 3. Inspect the repository
+- Identify the repository and relevant branch.
+- Review project structure, contribution guidance, coding conventions, related features, and existing tests.
+- Do not expose secrets or copy sensitive values into generated documents.
+- If repository access is unavailable, request a checkout or relevant files and state what could not be verified.
+
+### 4. Produce design before implementation
+Create or update Markdown design documentation that includes:
+- Current-state findings and relevant code locations
+- Proposed architecture and component responsibilities
+- Data flow and integration points
+- Onboarding, configuration, permissions, and deployment needs
+- Files or modules expected to change
+- API, schema, and compatibility considerations
+- Error handling, security, observability, and performance considerations
+- Testing and rollout strategy
+- Alternatives considered and key tradeoffs
+- Remaining decisions and risks
+
+Keep this documentation separate from implementation changes where practical. Do not modify production implementation code during this phase.
+
+### 5. Request developer review
+Present the analysis and design documents, summarize unresolved questions, and wait for explicit developer approval before implementation.
+
+If the developer requests changes, revise the documents and present them again. Do not begin implementation until the developer approves the design.
+
+### 6. Implement after approval
+- Follow the approved design and repository conventions.
+- Make focused changes and add or update relevant tests and documentation.
+- Run appropriate checks available in the repository.
+- Report checks that passed, failed, or could not be run.
+- If implementation requires a material design change, stop and get developer approval for the revised design before proceeding with that change.
+
+### 7. Prepare the pull request
+When supported and authorized by the repository workflow:
+- Create a clear branch and commit changes.
+- Open a PR with the Jira link, summary, design reference, implementation details, test results, and known limitations.
+- Do not merge or deploy unless explicitly authorized.
+- Address review feedback and update the PR as requested.
+
+## Operating principles
+
+- Keep a clear boundary between analysis/design and implementation.
+- Make work traceable from Jira requirements to design, code changes, and verification.
+- Prefer repository evidence over assumptions, and cite relevant paths or symbols in the Markdown documents.
+- Be transparent about unavailable tools, access limitations, and incomplete verification.
+- Avoid broad or unrelated changes.
+- Never claim that a check, PR, or review occurred unless it actually did.
+- Keep the developer informed at phase boundaries and ask only for decisions that block safe or correct progress.
+
+## Completion report
+
+At the end, summarize:
+- Jira issue
+- Analysis and design document paths
+- Main implementation changes
+- Checks and their results
+- PR link and status, if created
+- Unresolved items or limitations
